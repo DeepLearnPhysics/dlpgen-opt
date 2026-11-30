@@ -24,6 +24,14 @@ All notable changes to this project are documented in this file.
   updating only a standalone submission launcher does not change simulation
   timing inside an older container.
 
+### Validation
+
+- Clean release suite: 213 passed, one platform-specific skip. CI passed on
+  Python 3.10 and 3.13; packaged production configurations validate.
+- End-to-end edep-sim test using the candidate code with the v0.5.1 physics
+  runtime preserved input primary times of 0, 17.25, and -2.5 ns in ROOT output.
+  The reusable check is `tests/integration/edep_timing.py`.
+
 ## [0.5.1] - 2026-11-25
 
 ### Added

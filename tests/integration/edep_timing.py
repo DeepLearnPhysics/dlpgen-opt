@@ -52,7 +52,7 @@ def main():
         for entry in tree:
             event = entry.Event
             assert len(event.Primaries) == 1
-            observed.append(float(event.Primaries[0].Position.T()))
+            observed.append(float(event.Primaries[0].GetPosition().T()))
         source.Close()
         assert all(abs(actual - expected) < 1e-9
                    for actual, expected in zip(observed, times)), observed
