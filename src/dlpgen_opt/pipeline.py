@@ -696,6 +696,10 @@ class Pipeline:
             "\n".join(
                 [
                     f"/edep/random/randomSeed {self.config.seed(job, 1)}",
+                    # Preserve source vertex times. edep-sim otherwise defaults
+                    # to forcing every primary vertex to 1 ns. Source-specific
+                    # timing overrides can follow this default, before add.
+                    "/generator/time/set free",
                     *self.source.edep_macro_lines(self.config, layout),
                     "/generator/count/fixed/number 1",
                     "/generator/count/set fixed",

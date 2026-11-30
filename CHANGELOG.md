@@ -4,6 +4,26 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-11-30
+
+### Fixed
+
+- Preserve source primary-vertex timestamps in generated edep-sim macros by
+  selecting the free-time factory. Previously, the default fixed-time factory
+  silently replaced generator times with 1 ns, including `TRange: [0, 0]`.
+- Apply the timing default before source-specific macro commands so explicit
+  source timing overrides remain possible.
+
+### Migration
+
+- Existing simulation outputs and completed stages are unchanged. Regenerate
+  into a new production directory to use the corrected timing. For existing
+  samples, compute time of flight from the saved interaction time minus the
+  saved primary-vertex time, in consistent units.
+- Use the 0.5.2 image for the installed pipeline, or an updated source overlay;
+  updating only a standalone submission launcher does not change simulation
+  timing inside an older container.
+
 ## [0.5.1] - 2026-11-25
 
 ### Added
@@ -410,7 +430,8 @@ First production release of the DLPGenerator phase-space optimization workflow.
 - Avoided unstable PyROOT teardown after Supera output finalization while still
   independently validating the resulting LArCV file.
 
-[Unreleased]: https://github.com/DeepLearnPhysics/dlpgen-opt/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/DeepLearnPhysics/dlpgen-opt/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/DeepLearnPhysics/dlpgen-opt/compare/v0.5.1...v0.5.2
 [0.5.1]: https://github.com/DeepLearnPhysics/dlpgen-opt/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/DeepLearnPhysics/dlpgen-opt/compare/v0.4.6...v0.5.0
 [0.4.6]: https://github.com/DeepLearnPhysics/dlpgen-opt/compare/v0.4.5...v0.4.6
